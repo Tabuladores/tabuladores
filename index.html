@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>tabuladores.com – Estructuras Salariales para LATAM</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#0c1f3f;--navy2:#142d58;--teal:#1D9E75;--teal-light:#E1F5EE;--teal-dark:#085041;
+    --amber-mid:#EF9F27;--gray-bg:#F7F8FA;--gray-border:#E2E5EA;--gray-text:#6B7280;--text:#111827;--white:#fff;
+    --radius:12px;--radius-sm:8px;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--white);font-size:16px;line-height:1.6}
+
+  nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--gray-border);padding:0 2rem}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-size:19px;font-weight:700;color:var(--navy);letter-spacing:-0.5px;display:flex;align-items:center;gap:0}
+  .logo-tld{color:var(--teal)}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-links a{text-decoration:none;color:var(--gray-text);font-size:14px;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--navy)}
+  .btn-nav{background:var(--teal);color:var(--white)!important;padding:8px 20px;border-radius:var(--radius-sm);font-size:14px;font-weight:600}
+  .btn-nav:hover{background:var(--teal-dark)!important}
+
+  section{padding:80px 2rem}
+  .container{max-width:1100px;margin:0 auto}
+
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1a3a6b 100%);color:var(--white);padding:100px 2rem 90px}
+  .hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(29,158,117,0.2);border:1px solid rgba(29,158,117,0.4);color:#5DCAA5;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;margin-bottom:1.5rem}
+  .hero h1{font-size:clamp(28px,4vw,48px);font-weight:700;line-height:1.15;margin-bottom:1.25rem;letter-spacing:-1px}
+  .hero h1 span{color:#5DCAA5}
+  .hero p{color:rgba(255,255,255,0.75);font-size:18px;line-height:1.7;margin-bottom:2rem;max-width:520px}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-primary{background:var(--teal);color:var(--white);padding:14px 28px;border-radius:var(--radius-sm);font-size:15px;font-weight:600;text-decoration:none;transition:background .2s}
+  .btn-primary:hover{background:var(--teal-dark)}
+  .btn-secondary{background:transparent;color:var(--white);padding:14px 28px;border-radius:var(--radius-sm);font-size:15px;font-weight:600;text-decoration:none;border:1.5px solid rgba(255,255,255,0.3);transition:border-color .2s}
+  .btn-secondary:hover{border-color:rgba(255,255,255,0.7)}
+  .hero-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:var(--radius);padding:28px}
+  .hero-card h3{font-size:14px;font-weight:500;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+  .stat-row{display:flex;justify-content:space-between;gap:12px}
+  .stat{text-align:center}
+  .stat .num{font-size:32px;font-weight:700;color:var(--white)}
+  .stat .lbl{font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px}
+  .stat-divider{width:1px;background:rgba(255,255,255,0.1)}
+  .clients-row{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1)}
+  .clients-row p{font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:10px}
+  .client-chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:4px 10px;font-size:11px;color:rgba(255,255,255,0.5)}
+
+  .logos-bar{background:var(--gray-bg);padding:28px 2rem;border-bottom:1px solid var(--gray-border)}
+  .logos-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;justify-content:center}
+  .logos-inner span{font-size:13px;color:var(--gray-text);white-space:nowrap}
+  .logo-tag{background:var(--white);border:1px solid var(--gray-border);border-radius:6px;padding:6px 16px;font-size:13px;font-weight:500;color:#9CA3AF}
+
+  .section-header{text-align:center;margin-bottom:3rem}
+  .section-header .tag{display:inline-block;background:var(--teal-light);color:var(--teal-dark);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+  .section-header h2{font-size:clamp(22px,3vw,36px);font-weight:700;color:var(--navy);letter-spacing:-0.5px;margin-bottom:12px}
+  .section-header p{color:var(--gray-text);font-size:17px;max-width:560px;margin:0 auto}
+
+  .services{background:var(--white)}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .svc-card{border:1px solid var(--gray-border);border-radius:var(--radius);padding:32px;transition:border-color .2s;position:relative;overflow:hidden}
+  .svc-card:hover{border-color:var(--teal)}
+  .svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--teal);opacity:0;transition:opacity .2s}
+  .svc-card:hover::before{opacity:1}
+  .svc-icon{width:48px;height:48px;border-radius:var(--radius-sm);background:var(--teal-light);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+  .svc-icon svg{width:24px;height:24px;stroke:var(--teal-dark);fill:none;stroke-width:1.8}
+  .svc-card h3{font-size:18px;font-weight:600;color:var(--navy);margin-bottom:10px}
+  .svc-card p{color:var(--gray-text);font-size:14px;line-height:1.7;margin-bottom:20px}
+  .svc-tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tag-pill{background:var(--gray-bg);color:var(--gray-text);font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+
+  .products{background:var(--gray-bg)}
+  .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .prod-card{background:var(--white);border:1px solid var(--gray-border);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;transition:box-shadow .2s}
+  .prod-card:hover{box-shadow:0 6px 28px rgba(0,0,0,0.07)}
+  .prod-card.featured{border-color:var(--teal);border-width:2px}
+  .featured-badge{display:inline-block;background:var(--teal);color:var(--white);font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;margin-bottom:14px;letter-spacing:.5px}
+  .prod-card h3{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:8px}
+  .prod-card .desc{color:var(--gray-text);font-size:13px;line-height:1.6;margin-bottom:16px;flex:1}
+  .prod-price{display:flex;align-items:baseline;gap:4px;margin-bottom:16px}
+  .price-mxn{font-size:26px;font-weight:700;color:var(--navy)}
+  .price-label{font-size:12px;color:var(--gray-text)}
+  .prod-features{list-style:none;margin-bottom:20px}
+  .prod-features li{font-size:13px;color:var(--gray-text);padding:4px 0;display:flex;align-items:center;gap:8px}
+  .prod-features li::before{content:'';width:16px;height:16px;background:var(--teal-light);border-radius:50%;flex-shrink:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3.5 3.5L13 4.5' stroke='%230F6E56' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+  .btn-buy{background:var(--navy);color:var(--white);border:none;border-radius:var(--radius-sm);padding:12px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s;text-align:center;text-decoration:none;display:block}
+  .btn-buy:hover{background:var(--navy2)}
+  .prod-card.featured .btn-buy{background:var(--teal)}
+  .prod-card.featured .btn-buy:hover{background:var(--teal-dark)}
+
+  .how{background:var(--white)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;position:relative}
+  .steps::before{content:'';position:absolute;top:32px;left:10%;right:10%;height:1px;background:var(--gray-border);z-index:0}
+  .step{text-align:center;padding:0 20px;position:relative;z-index:1}
+  .step-num{width:64px;height:64px;border-radius:50%;background:var(--navy);color:var(--white);font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+  .step h3{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:8px}
+  .step p{font-size:13px;color:var(--gray-text);line-height:1.6}
+
+  .testimonial-section{background:var(--navy);color:var(--white);padding:60px 2rem}
+  .test-inner{max-width:800px;margin:0 auto;text-align:center}
+  .stars{color:var(--amber-mid);font-size:20px;margin-bottom:20px;letter-spacing:4px}
+  .test-inner blockquote{font-size:20px;font-style:italic;line-height:1.7;color:rgba(255,255,255,0.9);margin-bottom:20px}
+  .test-inner cite{font-size:14px;color:rgba(255,255,255,0.5);font-style:normal}
+
+  .contact{background:var(--gray-bg)}
+  .contact-grid{display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:start}
+  .contact-info h2{font-size:30px;font-weight:700;color:var(--navy);margin-bottom:14px}
+  .contact-info p{color:var(--gray-text);font-size:16px;line-height:1.7;margin-bottom:28px}
+  .contact-item{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .contact-icon{width:36px;height:36px;background:var(--teal-light);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .contact-icon svg{width:18px;height:18px;stroke:var(--teal-dark);fill:none;stroke-width:1.8}
+  .contact-item span{font-size:14px;color:var(--gray-text)}
+  .form-card{background:var(--white);border:1px solid var(--gray-border);border-radius:var(--radius);padding:32px}
+  .form-card h3{font-size:18px;font-weight:600;color:var(--navy);margin-bottom:24px}
+  .form-group{margin-bottom:16px}
+  .form-group label{display:block;font-size:13px;font-weight:500;color:var(--navy);margin-bottom:6px}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 14px;border:1px solid var(--gray-border);border-radius:var(--radius-sm);font-size:14px;color:var(--text);background:var(--white);outline:none;transition:border-color .2s;font-family:inherit}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--teal)}
+  .form-group textarea{resize:vertical;min-height:80px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .btn-submit{width:100%;background:var(--teal);color:var(--white);border:none;border-radius:var(--radius-sm);padding:13px;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s}
+  .btn-submit:hover{background:var(--teal-dark)}
+  #form-success{display:none;background:var(--teal-light);color:var(--teal-dark);border-radius:var(--radius-sm);padding:12px 16px;font-size:14px;font-weight:500;text-align:center;margin-top:12px}
+
+  footer{background:var(--navy);color:rgba(255,255,255,0.5);padding:32px 2rem;text-align:center;font-size:13px}
+  footer strong{color:rgba(255,255,255,0.8)}
+  .footer-logo{font-size:18px;font-weight:700;color:var(--white);margin-bottom:8px}
+  .footer-logo span{color:var(--teal)}
+
+  @media(max-width:768px){
+    .hero-inner{grid-template-columns:1fr}.hero-card{display:none}
+    .contact-grid{grid-template-columns:1fr}
+    .steps::before{display:none}
+    .nav-links{display:none}
+    .form-row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">tabuladores<span style="color:var(--teal)">.com</span></div>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#reportes">Reportes</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto" class="btn-nav">Solicitar cotización</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="badge">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5l2 2"/></svg>
+        Especialistas en compensación para México y LATAM
+      </div>
+      <h1>Diseña estructuras salariales <span>competitivas y equitativas</span></h1>
+      <p>Reportes, tabuladores y análisis de compensación basados en datos de mercado reales. Toma decisiones de sueldos con información confiable.</p>
+      <div class="hero-btns">
+        <a href="#reportes" class="btn-primary">Ver reportes disponibles</a>
+        <a href="#contacto" class="btn-secondary">Hablar con un experto</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Resumen de impacto</h3>
+      <div class="stat-row">
+        <div class="stat"><div class="num">+200</div><div class="lbl">Empresas asesoradas</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="num">18</div><div class="lbl">Industrias cubiertas</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="num">96%</div><div class="lbl">Satisfacción</div></div>
+      </div>
+      <div class="clients-row">
+        <p>Sectores que atendemos</p>
+        <div class="client-chips">
+          <span class="chip">Manufactura</span>
+          <span class="chip">Tecnología</span>
+          <span class="chip">Retail</span>
+          <span class="chip">Finanzas</span>
+          <span class="chip">Salud</span>
+          <span class="chip">+13 más</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS BAR -->
+<div class="logos-bar">
+  <div class="logos-inner">
+    <span>Datos de mercado integrados de:</span>
+    <span class="logo-tag">IMSS / INEGI</span>
+    <span class="logo-tag">Encuestas salariales nacionales</span>
+    <span class="logo-tag">OCC Mundial</span>
+    <span class="logo-tag">Mercer LATAM</span>
+    <span class="logo-tag">Willis Towers Watson</span>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Servicios</span>
+      <h2>Todo lo que necesitas para pagar mejor</h2>
+      <p>Soluciones especializadas en compensación para empresas que quieren ser competitivas en el mercado laboral.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>Diseño de estructuras salariales</h3>
+        <p>Construye bandas salariales basadas en niveles de puesto, valuación de posiciones y datos de mercado. Definimos mínimos, midpoints y máximos alineados a tu estrategia.</p>
+        <div class="svc-tags"><span class="tag-pill">Bandas salariales</span><span class="tag-pill">Valuación de puestos</span><span class="tag-pill">Grados y niveles</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/><path d="M9 3.5A9 9 0 0121 12"/></svg></div>
+        <h3>Análisis de equidad interna</h3>
+        <p>Identifica brechas salariales injustificadas entre puestos similares, niveles y grupos. Genera planes de corrección priorizados y documentados para tu organización.</p>
+        <div class="svc-tags"><span class="tag-pill">Pay equity</span><span class="tag-pill">Gap analysis</span><span class="tag-pill">Plan de corrección</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M3 18l5-5 4 4 5-6 4 4"/><path d="M3 6h18"/></svg></div>
+        <h3>Benchmarking vs. mercado</h3>
+        <p>Compara tu estructura salarial con el mercado real para cada puesto y nivel. Identifica posiciones fuera del percentil objetivo y ajusta tu posicionamiento competitivo.</p>
+        <div class="svc-tags"><span class="tag-pill">P25 / P50 / P75</span><span class="tag-pill">Comparativo sectorial</span><span class="tag-pill">Mapa de posicionamiento</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORTES -->
+<section class="products" id="reportes">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Reportes descargables</span>
+      <h2>Compra el reporte que necesitas</h2>
+      <p>Archivos listos para usar en Excel y PDF con datos actualizados de mercado. Sin suscripción, sin compromisos.</p>
+    </div>
+    <div class="products-grid">
+      <div class="prod-card">
+        <h3>Tabulador básico por puesto</h3>
+        <p class="desc">Salarios de mercado para 30 puestos clave en México, con percentiles P25, P50 y P75 por estado y sector.</p>
+        <div class="prod-price"><span class="price-mxn">$1,490</span><span class="price-label">MXN + IVA</span></div>
+        <ul class="prod-features">
+          <li>30 puestos representativos</li>
+          <li>Datos a nivel nacional</li>
+          <li>Formato Excel + PDF</li>
+          <li>Actualización anual incluida</li>
+        </ul>
+        <a href="#contacto" class="btn-buy">Adquirir reporte</a>
+      </div>
+      <div class="prod-card featured">
+        <span class="featured-badge">Más popular</span>
+        <h3>Estructura salarial completa</h3>
+        <p class="desc">Diseño personalizado de bandas salariales: hasta 5 niveles jerárquicos, 50 puestos y posicionamiento en P50 de mercado.</p>
+        <div class="prod-price"><span class="price-mxn">$8,900</span><span class="price-label">MXN + IVA</span></div>
+        <ul class="prod-features">
+          <li>Hasta 50 puestos valuados</li>
+          <li>Bandas mínimo–mid–máximo</li>
+          <li>Análisis de equidad incluido</li>
+          <li>Presentación ejecutiva PDF</li>
+          <li>1 sesión de consultoría</li>
+        </ul>
+        <a href="#contacto" class="btn-buy">Adquirir reporte</a>
+      </div>
+      <div class="prod-card">
+        <h3>Benchmarking sectorial</h3>
+        <p class="desc">Comparativo de sueldos de mercado para tu industria. Incluye análisis de compa-ratio y mapa de posicionamiento competitivo.</p>
+        <div class="prod-price"><span class="price-mxn">$3,990</span><span class="price-label">MXN + IVA</span></div>
+        <ul class="prod-features">
+          <li>Datos por industria y región</li>
+          <li>Análisis de compa-ratio</li>
+          <li>Recomendaciones de ajuste</li>
+          <li>Dashboard interactivo Excel</li>
+        </ul>
+        <a href="#contacto" class="btn-buy">Adquirir reporte</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="how" id="proceso">
+  <div class="container">
+    <div class="section-header">
+      <span class="tag">Cómo funciona</span>
+      <h2>Simple, rápido y confiable</h2>
+      <p>Proceso de 4 pasos para obtener tu reporte o consultoría personalizada.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Elige tu reporte</h3><p>Selecciona el producto que mejor se adapta a tus necesidades o escríbenos para una solución a medida.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Completa el formulario</h3><p>Nos compartes información básica sobre tu empresa: industria, tamaño y puestos de interés.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Confirma el pago</h3><p>Recibe factura y realiza el pago vía transferencia, tarjeta o depósito bancario.</p></div>
+      <div class="step"><div class="step-num" style="background:var(--teal)">4</div><h3>Recibe tu entregable</h3><p>En máximo 3 días hábiles recibes tu reporte listo para usar, con guía de interpretación incluida.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<div class="testimonial-section">
+  <div class="test-inner">
+    <div class="stars">★★★★★</div>
+    <blockquote>"Con tabuladores.com logramos diseñar nuestra estructura salarial en menos de una semana. Los datos de mercado son precisos y la presentación ejecutiva nos ahorró semanas de trabajo."</blockquote>
+    <cite>— Directora de Recursos Humanos, empresa manufacturera con 800 colaboradores</cite>
+  </div>
+</div>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-header" style="text-align:left"><span class="tag">Contacto</span></div>
+        <h2>¿Listo para mejorar tu compensación?</h2>
+        <p>Cuéntanos sobre tu empresa y te enviamos una propuesta personalizada sin costo. Respondemos en menos de 24 horas.</p>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8l10 6 10-6"/></svg></div>
+          <span>contacto@tabuladores.com</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.09 5.18 2 2 0 015.07 3h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L9.09 10.91A16 16 0 0013.09 14.91l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <span>+52 (55) 1234-5678</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+          <span>Ciudad de México · Atención nacional</span>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>Solicita tu cotización</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Nombre</label><input type="text" placeholder="Tu nombre"/></div>
+          <div class="form-group"><label>Empresa</label><input type="text" placeholder="Nombre de tu empresa"/></div>
+        </div>
+        <div class="form-group"><label>Correo electrónico</label><input type="email" placeholder="correo@empresa.com"/></div>
+        <div class="form-group">
+          <label>Servicio de interés</label>
+          <select>
+            <option value="">Selecciona una opción</option>
+            <option>Tabulador básico por puesto</option>
+            <option>Estructura salarial completa</option>
+            <option>Benchmarking sectorial</option>
+            <option>Análisis de equidad interna</option>
+            <option>Consultoría personalizada</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Mensaje (opcional)</label><textarea placeholder="Cuéntanos sobre tu empresa, número de colaboradores o puestos de interés..."></textarea></div>
+        <button class="btn-submit" onclick="submitForm(event)">Enviar solicitud</button>
+        <div id="form-success">¡Solicitud enviada! Te contactaremos en menos de 24 horas.</div>
+        <div id="form-error" style="display:none;background:#FCEBEB;color:#A32D2D;border-radius:8px;padding:12px 16px;font-size:14px;font-weight:500;text-align:center;margin-top:12px">Hubo un error al enviar. Intenta de nuevo o escríbenos directo al correo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">tabuladores<span>.com</span></div>
+  <p>Consultoría en compensación y beneficios para México y LATAM</p>
+  <p style="margin-top:8px">© 2025 tabuladores.com · contacto@tabuladores.com · Ciudad de México</p>
+</footer>
+
+<script>
+const FORMSPREE_ID = 'meenzrkn'; // <-- Pega aquí tu ID de Formspree
+
+async function submitForm(e){
+  e.preventDefault();
+  const btn = document.querySelector('.btn-submit');
+  const ok  = document.getElementById('form-success');
+  const err = document.getElementById('form-error');
+  ok.style.display='none'; err.style.display='none';
+
+  const form = document.querySelector('.form-card');
+  const data = {
+    nombre:   form.querySelector('input[type=text]').value,
+    empresa:  form.querySelectorAll('input[type=text]')[1].value,
+    correo:   form.querySelector('input[type=email]').value,
+    servicio: form.querySelector('select').value,
+    mensaje:  form.querySelector('textarea').value
+  };
+
+  if(!data.nombre || !data.correo){
+    err.textContent='Por favor completa nombre y correo.';
+    err.style.display='block'; return;
+  }
+
+  btn.textContent='Enviando...'; btn.disabled=true;
+
+  try {
+    const fd = new FormData();
+    fd.append('nombre',   data.nombre);
+    fd.append('empresa',  data.empresa);
+    fd.append('email',    data.correo);
+    fd.append('servicio', data.servicio);
+    fd.append('mensaje',  data.mensaje);
+    fd.append('_subject', `Nueva cotización de ${data.nombre} – tabuladores.com`);
+
+    const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+      method:'POST',
+      headers:{'Accept':'application/json'},
+      body: fd
+    });
+    const json = await res.json();
+    if(res.ok && !json.errors){
+      ok.style.display='block';
+      form.querySelectorAll('input,select,textarea').forEach(el=>el.value='');
+    } else {
+      const msg = json.errors?.map(e=>e.message).join(', ') || 'Error desconocido';
+      err.textContent=`Error: ${msg}`;
+      err.style.display='block';
+    }
+  } catch(e) {
+    err.textContent='Error de conexión. Verifica tu internet e intenta de nuevo.';
+    err.style.display='block';
+  } finally {
+    btn.textContent='Enviar solicitud'; btn.disabled=false;
+  }
+}
+</script>
+</body>
+</html>
